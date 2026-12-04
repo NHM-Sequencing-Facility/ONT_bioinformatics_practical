@@ -26,7 +26,7 @@ Quality control steps are similar for any type of sequencing data, although we n
 
 ## Using Seqkit
 
-Initially, let's generate some simple summary statistics from our raw sequence data, which can be done using [Seqkit2](https://github.com/shenwei356/seqkit), a toolkit used to manipulate FASTA and FASTQ files. 
+Initially, let’s generate some simple summary statistics from our raw sequence data, which can be done using [Seqkit2](https://github.com/shenwei356/seqkit), a toolkit used to manipulate FASTA and FASTQ files. Specifically, we'll use the 'basic operation' `stats` function to get some insight into the number of raw reads, their minimum, maximum and average lengths. 
 
 ![Seqkit Figure](../images/seqkit_github_figure.jpg)
 <small>Overview of subcommands and supported file formats in SeqKit2</small>
@@ -56,11 +56,11 @@ This should output the contents of the file directly to the terminal, and look s
 Most of the column headers are self-explanatory, but:
 
 - `file` = file path of analysed file (e.g. `raw_reads/raw_reads.fastq.gz`)
-- `num_seqs` = number of sequences (e.g. 66,711)
-- `sum_length` = total length of all bases in FASTQ file (e.g. 550,997)
+- `num_seqs` = number of sequences (e.g. 690)
+- `sum_length` = total length of all bases in FASTQ file (e.g. 304,863)
 - `min/max/avg_len` = minimum and maximum read length in file, and the average read length
 
-Theoretically, the `avg_len` should be close to your expected amplicon size (i.e. the size of your COI PCR products), and the `min_len` and `max_len` range shouldn't be too wide since you're targeting a specific region.
+Given the transposase activity within the Rapid Barcoding Kit you used to prepare your DNA (libraries) for sequencing, the avg_len will be less than the expected, full length amplicon (i.e. 658bp, the size of the COI PCR products), and the min_len and max_len range shouldn’t be too wide since you’re targeting a specific region.
 
 {: .highlight }
 > **[Q]**  

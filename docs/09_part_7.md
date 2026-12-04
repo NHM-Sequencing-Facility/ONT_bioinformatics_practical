@@ -22,7 +22,7 @@ Now that we have verified your sequencing runs were successful, our quality cont
 
 ## Finding a reference sequence of your target species
 
-We will now map the reads on to several different COI reference sequences that might represent your target organism. To streamline things, the COI reference sequences have already been downloaded for you. They were downloaded from the [NCBI's GenBank Nucleotide database](https://www.ncbi.nlm.nih.gov/genbank/) - a curated database of all publicly available DNA sequences. 
+We will now map the high-quality reads on to a COI reference sequence for your target organism, or at least  COI reference from a closely related species. To streamline things, the COI reference sequences have already been downloaded for you. They were downloaded from the [NCBI's GenBank Nucleotide database](https://www.ncbi.nlm.nih.gov/genbank/) - a curated database of all publicly available DNA sequences. 
 
 COI reference sequences were downloaded by searching the name of your specimen (which was identified based on morphology) in [NCBI's taxonomy database](https://www.ncbi.nlm.nih.gov/datasets/taxonomy/).
 
@@ -43,7 +43,7 @@ This practical refers to 'mapping' reads, which is the same as 'aligning' reads 
 ![Mapping to reference](../images/mapping_to_reference.png)
 <small>Reads of varying lengths from a MinION sequencing run mapped against a reference genome.</small>
 
-If a reference for your specimen, or a closely-related species, is not available, then you could go about a [de novo assembly](https://en.wikipedia.org/wiki/De_novo_sequence_assemblers), applying a similar process, but without the use of a reference sequence.
+If a reference for your specimen, or a closely-related species, is not available, then you could go about a [de novo assembly](https://en.wikipedia.org/wiki/De_novo_sequence_assemblers), applying a similar process, but without the use of a reference sequence. You could use a clustering approach, which we will try after mapping.
 
 Make sure you are in your practical directory `ONT_practical`.
 
@@ -58,10 +58,10 @@ Now enter the new `mapping` directory (using `cd mapping`). You will now need to
 You can copy your required references with the command below, where you will need to change `[SPECIMEN_NAME]` to your specimen's taxonomic identification (e.g. Scarabaeidae):
 
 ```bash
-cp /hpc/groups/icl-msc-tbe/2026-dec/coi_refs/[SPECIMEN_NAME]_*.fasta .
+cp /hpc/groups/icl-msc-tbe/2026-dec/coi_refs/[SPECIMEN_NAME].fasta .
 ```
 
-Double check the reference has been correctly copied by typing `ls`, and looking for `[SPECIMEN_NAME]_*.fasta`. Remember that the asterisk (`*`) represents a wildcard character (e.g. '1', 'COI').
+Double check the reference has been correctly copied by typing ls, and looking for [SPECIMEN_NAME].fasta.
 
 For mapping our reads to the reference sequence, we'll use the tool [minimap2](https://github.com/lh3/minimap2). Minimap is a fast, versatile sequence alignment tool that can align many different types of sequence data to a reference genome.
 

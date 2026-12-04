@@ -44,7 +44,7 @@ NanoPlot --fastq raw_reads/raw_reads.fastq.gz --outdir qc_reports/nanoplot --pre
 You can view just the summary statistics in the `initial_qc-NanoStats.txt` file, which can be viewed using the command below (remember to type `cd qc_reports/nanoplot` to enter the directory first):
 
 ```bash
-head -30 ~/ONT_practical/qc_reports/nanoplot/initial_qc-NanoStats.txt
+head -30 initial_qc-NanoStats.txt
 ```
 
 This should look something like the screenshot below:

@@ -35,7 +35,7 @@ First, let's 'tunnel in' and connect to the Franklin High-Performance Computing 
 
 #### Setting up and accessing franklin through MobaXterm
 
-1. Download MobaXterm (portable version)
+1. Download [MobaXterm](https://download.mobatek.net/2662026100713843/MobaXterm_Portable_v26.6.zip) (portable version)
 2. Create a new SSH session (click **Session**, then **SSH**):
    - Remote host: `orca.nhm.ac.uk`
    - Specify username = ticked
@@ -51,8 +51,6 @@ First, let's 'tunnel in' and connect to the Franklin High-Performance Computing 
 Once you have completed the setup, follow [these](#mobaxterm-is-already-set-up) steps below to connect.
 
 ### If you've accessed Franklin previously:
-
----
 
 #### Via MobaXterm
 
@@ -88,7 +86,7 @@ Then you will be prompted to type your password.
 
 Once you've logged in, you should see something like this (please let us know if you're having any trouble):
 
-![Franklin Terminal](../images/franklin_login_terminal.png)
+<img src="../images/franklin_login_terminal.png" alt="description" width="500">
 
 ---
 
@@ -152,9 +150,9 @@ conda --version
 conda activate
 ```
 
-`(base)` should be appended to the start of your prompt (if it wasn't there already), signifying you have activated the 'base' conda environment.
+`(base)` should be appended to the start of your prompt (if it wasn't there already), signifying you have activated the 'base' conda environment. This `(base)` environment is your default environment, and will be empty until you `activate` an environment..
 
-Create the conda environment required for this practical from the preconstructed conda_env.yaml file (this file contains an archive of all the tools and packages you will need for the class. It may take ~5 minutes to set up):
+Create the conda environment required for this practical from the preconstructed `conda_env.yaml` file (this file contains an archive of all the tools and packages you will need for the class. It may take ~5 minutes to set up):
 
 ```bash
 conda env create -f /hpc/groups/icl-msc-tbe/2026-dec/conda_env.yaml
@@ -173,3 +171,7 @@ conda activate conda_env
 ```
 
 '(conda_env)' should replace '(base)' in the terminal prompt
+
+---
+
+Now you're logged into the cluster, have created a directory for the practical, and have an activated conda enviornment containing all of the tools you'll need for this practical, you're ready to go!
