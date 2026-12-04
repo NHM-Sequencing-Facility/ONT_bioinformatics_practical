@@ -129,7 +129,7 @@ For example, `identity_distribution.html` might look something like this:
 
 As well as querying NCBI's mitochondrial database, the BLAST+ suite of tools enables you to create your own BLAST-format databases from just a FASTA file, meaning the database possibilities are endless. There are also many other pre-made databases you could classify your barcode consensus sequence against.
 
-Let us also look for similar sequences in NCBI’s entire core_nt (core nucleotide) database, which can easily be done for a few sequences [via the web](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&BLAST_SPEC=GeoBlast&PAGE_TYPE=BlastSearch). 
+Let us also look for similar sequences in NCBIs entire core_nt (core nucleotide) database, which can easily be done for a few sequences [via the web](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&BLAST_SPEC=GeoBlast&PAGE_TYPE=BlastSearch). 
 
 Copy your consensus sequence from the FASTA file, paste it into the 'Enter Query Sequence' box, change 'Program Selection' to `blastn`, and click 'BLAST'.
 
