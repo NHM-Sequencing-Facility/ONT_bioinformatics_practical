@@ -29,7 +29,7 @@ For this we will use [Porechop](https://github.com/rrwick/Porechop). Porechop pr
 
 Furthermore, the rapid barcoding library preparation process can result in conjoined reads (also called [chimeras](https://en.wikipedia.org/wiki/Chimera_(molecular_biology))), meaning an adapter will be found in the middle of an extra-long read. Porechop will also identify these, split the read in two and remove the adapters. 
 
-If you use a multiplexing kit to maximise sample throughput (as we have done), this program can also split the reads based on the molecular barcode added to each sample. This has already been done by the minKNOW software, and so isn't necessary here.
+This program can also split the reads based on the molecular barcode added to each sample. This has already been done by the minKNOW software (hence the barcodeXX directory), and so isnt necessary here.
 
 ### Running Porechop
 
@@ -58,10 +58,10 @@ porechop -i raw_reads/raw_reads.fastq.gz -o trimmed_amplicon/trimmed_reads.fastq
 
 Now we have trimmed all of our sequences to remove any remaining adapters and split any chimeric sequences, we'll use another QC tool called [Chopper](https://github.com/wdecoster/chopper) to trim and filter our adapter-trimmed sequences based on quality and length. This is because short and low quality reads can make things difficult later on.
 
-Here we'll set `-q`, the minimum Phred (Q) quality score of each read to 9, so any read < Q9 is removed. We'll also set `--minlength` to 200 so reads < 200 bp are removed.
+Here well set -q, the minimum Phred (Q) quality score of each read to 9, so any read < Q9 is removed. Well also set --minlength to 100 so reads < 100 bp are removed.
 
 ```bash
-chopper -q 9 --minlength 200 --threads 4 --input trimmed_amplicon/trimmed_reads.fastq > trimmed_amplicon/clean_reads.fastq
+chopper -q 9 --minlength 100 --threads 4 --input trimmed_amplicon/trimmed_reads.fastq > trimmed_amplicon/clean_reads.fastq
 ```
 
 {: .highlight }

@@ -39,10 +39,10 @@ Although it looks complicated, the FASTQ format is easy to understand with a lit
 
 1. Always begins with `@` followed by the information about the read (i.e. the read header).
 2. The actual nucleotide sequence.
-3. Always begins with `+` and contains sometimes the same info in line 1.
+3. Always begins with `+` and sometimes contains the same info in line 1.
 4. Has a string of characters which represent the quality scores associated with each base of the nucleotide sequence, and must have the same number of characters as line 2. The byte representing quality runs from 0x21 (lowest quality; `!` in ASCII) to 0x7e (highest quality; `~` in ASCII).
 
-These per-base Phred scores are then translated to quality scores for each sequence in the ONT sequencing run. For example, if a sequence got a Phred score of 10, that translates to 1 error in every 10 bases sequenced, 90% accuracy. Every Phred score increase of 10, basecall accuracy increases exponentially.
+These per-base Phred scores are then translated to quality scores for each sequence in the ONT sequencing run. For example, if a sequence got a Phred score of 10, that translates to 1 error in every 10 bases sequenced, which comes to 90% accuracy. Every Phred score increase of 10, basecall accuracy increases exponentially.
 
 ![Phred scores](../images/phred_scores.png)
 <small>A table outlining Phred quality scores</small>
@@ -52,7 +52,7 @@ For ONT specifically, basecalling accuracy has historically been lower than Illu
 ## Locating and copying your raw reads
 
 
-MinKNOW outputs reads in batches, so your sequence data will be spread across multiple FASTQ files rather than stored in a single file. You would have set the number of reads you wanted to put to each file during your MinKNOW sequencing run set up.
+MinKNOW outputs reads in batches, so your sequence data will be spread across multiple FASTQ files rather than stored in a single file. You, or the molecular laboratory demonstrators, would have set the number of reads you wanted to put to each file during your MinKNOW sequencing run set up.
 
 The sequencing run output, including your FASTQ files, will be located in `/hpc/groups/icl-msc-tbe/2026-dec/`. You can see a list of what's in this directory by typing:
 
@@ -62,14 +62,14 @@ ls /hpc/groups/icl-msc-tbe/2026-dec/
 
 You'll see there are several files, scripts, and directories within it.
 
-Your sequence data can be found within a directory called `/hpc/groups/icl-msc-tbe/2026/DA_30-01-2026_MSc-Imperial-Amplicons/no_sample_id/20260130_1430_X1_FBE55046_905d46ce/fastq_pass/`
+Your sequence data can be found within a directory called `/hpc/groups/icl-msc-tbe/2026-dec/**DA_30-01-2026_MSc-Imperial-Amplicons**/no_sample_id/**20260130_1430_X1_FBE55046_905d46ce**/fastq_pass/`
 
 This is where the sequence data that passed the minimum score threshold (usually Q10) are stored. This quality score threshold was set in the MinKNOW software when the sequencing run was initiated.
 
 By typing:
 
 ```bash
-ls /hpc/groups/icl-msc-tbe/2026/DA_30-01-2026_MSc-Imperial-Amplicons/no_sample_id/20260130_1430_X1_FBE55046_905d46ce/fastq_pass/
+ls /hpc/groups/icl-msc-tbe/2026-dec/**DA_30-01-2026_MSc-Imperial-Amplicons**/no_sample_id/**20260130_1430_X1_FBE55046_905d46ce**/fastq_pass/
 ```
 
 you will see several directories listed under `fastq_pass`, one for each of the barcodes used, and an `unclassified` directory with reads that couldn't be assigned to any barcode (this happens sometimes as adapters and indexes don't always anneal to the end of your DNA correctly).
@@ -77,7 +77,7 @@ you will see several directories listed under `fastq_pass`, one for each of the 
 To enter the directory containing your sequence data, copy the command below (replace `XX` with the barcode number your specimen was assigned):
 
 ```bash
-cd /hpc/groups/icl-msc-tbe/2026/DA_30-01-2026_MSc-Imperial-Amplicons/no_sample_id/20260130_1430_X1_FBE55046_905d46ce/fastq_pass/barcodeXX
+cd /hpc/groups/icl-msc-tbe/2026-dec/**DA_30-01-2026_MSc-Imperial-Amplicons**/no_sample_id/**20260130_1430_X1_FBE55046_905d46ce**/fastq_pass/barcodeXX
 ```
 ---
 
@@ -85,7 +85,7 @@ As we want to process and analyse all of your sequence data together, the first 
 
 You can view all these compressed FASTQ files in your `barcodeXX` directory by typing `ls`. You will see there are many of these files.
 
-By specifying `*`, a wildcard character meaning 'everything', we can tell the command to concatenate all files with the `.fastq.gz` extension, regardless of the file name. The command below may take a minute to run.
+By specifying `*`, a wildcard character meaning 'everything', we can tell the command to concatenate all files with the `.fastq.gz` extension, regardless of the file name. When your `(conda_env) [username]@franklin:~$` line is returned, this `cat` step is complete.
 
 ```bash
 cat *.fastq.gz > raw_reads.fastq.gz
