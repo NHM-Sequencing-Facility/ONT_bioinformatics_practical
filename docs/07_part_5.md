@@ -56,7 +56,7 @@ You can move up and down the file by 'scrolling' or using the arrow keys, and ca
 > 1. How did the mean and median read lengths change, and why?
 > 2. Did the mean and median read quality go up or down?
 > 3. What percentage of reads are >Q10 between the pre- and post-QC statistics?
-> 4. How many reads did we discard during our trimming and filtering QC (look at the `read_counts` column)?
+> 4. How many reads were discarded during trimming and filtering? (Compare the number_of_reads value between the pre- and post-QC NanoStats files)?
 > 5. How many bases were 'lost' due to these reads being discarded (look at the `total_bases` column)?
 > 6. Did your N50 go up or down?
 > 7. Overall, do you think things improved by conducting these quality control steps?
