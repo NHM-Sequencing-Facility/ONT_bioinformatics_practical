@@ -43,10 +43,10 @@ mkdir kraken2_screen
 
 Now enter the `kraken2_screen` directory (`cd kraken2_screen`) and run Kraken2 (using the command below) to screen and classify your reads against the reference sequences in the database.
 
-`k2_standard_16gb_20240904` is the kraken2 database we'll be screening our sequence data against. It is stored in the `icl-msc-tbe/databases/` directory. Here, we're telling kraken2 to run on our 'cleaned' (adapter and quality trimmed reads) with `../trimmed_amplicon/clean_reads.fastq`.
+`k2_standard_16gb_20261022` is the kraken2 database we'll be screening our sequence data against. It is stored in the `icl-msc-tbe/databases/` directory. Here, we're telling kraken2 to run on our 'cleaned' (adapter and quality trimmed reads) with `../trimmed_amplicon/clean_reads.fastq`.
 
 ```bash
-kraken2 --db /hpc/groups/icl-msc-tbe/databases/k2_standard_16gb_20240904/ --output kraken2_output.txt --report kraken2_report.txt --classified-out classified.fastq --unclassified-out unclassified.fastq ../trimmed_amplicon/clean_reads.fastq
+kraken2 --db /hpc/groups/icl-msc-tbe/databases/k2_standard_16gb_20261022/ --output kraken2_output.txt --report kraken2_report.txt --classified-out classified.fastq --unclassified-out unclassified.fastq ../trimmed_amplicon/clean_reads.fastq
 ```
 
 - `kraken2_output.txt` and `kraken2_report.txt` represent the raw and curated taxonomic assignment outputs, respectively.
