@@ -62,14 +62,14 @@ ls /hpc/groups/icl-msc-tbe/2026-dec/
 
 You'll see there are several files, scripts, and directories within it.
 
-Your sequence data can be found within a directory called `/hpc/groups/icl-msc-tbe/2026-dec/**DA_30-01-2026_MSc-Imperial-Amplicons**/no_sample_id/**20260130_1430_X1_FBE55046_905d46ce**/fastq_pass/`
+Your sequence data can be found within a directory called `/hpc/groups/icl-msc-tbe/2026-dec/CG_2026-12-9_MSc-IC-Dec26/no_sample_id/20261209_1120_X4_FBH53182_857d8096/fastq_pass/`
 
 This is where the sequence data that passed the minimum score threshold (usually Q10) are stored. This quality score threshold was set in the MinKNOW software when the sequencing run was initiated.
 
 By typing:
 
 ```bash
-ls /hpc/groups/icl-msc-tbe/2026-dec/**DA_30-01-2026_MSc-Imperial-Amplicons**/no_sample_id/**20260130_1430_X1_FBE55046_905d46ce**/fastq_pass/
+ls /hpc/groups/icl-msc-tbe/2026-dec/CG_2026-12-9_MSc-IC-Dec26/no_sample_id/20261209_1120_X4_FBH53182_857d8096/fastq_pass/
 ```
 
 you will see several directories listed under `fastq_pass`, one for each of the barcodes used, and an `unclassified` directory with reads that couldn't be assigned to any barcode (this happens sometimes as adapters and indexes don't always anneal to the end of your DNA correctly).
@@ -77,7 +77,7 @@ you will see several directories listed under `fastq_pass`, one for each of the 
 To enter the directory containing your sequence data, copy the command below (replace `XX` with the barcode number your specimen was assigned):
 
 ```bash
-cd /hpc/groups/icl-msc-tbe/2026-dec/**DA_30-01-2026_MSc-Imperial-Amplicons**/no_sample_id/**20260130_1430_X1_FBE55046_905d46ce**/fastq_pass/barcodeXX
+cd /hpc/groups/icl-msc-tbe/2026-dec/CG_2026-12-9_MSc-IC-Dec26/no_sample_id/20261209_1120_X4_FBH53182_857d8096/fastq_pass/barcodeXX
 ```
 ---
 
@@ -99,7 +99,7 @@ Now we've got our sequence data in one file, we will create a directory where we
 mkdir ~/ONT_practical/raw_reads
 ```
 
-Even though we were 'in' the directory where your specific sequence data was stored (`/hpc/groups/icl-msc-tbe/2026/DA_30-01-2026_MSc-Imperial-Amplicons/no_sample_id/20260130_1430_X1_FBE55046_905d46ce/fastq_pass/barcodeXX`), by specifying the `~/ONT_practical` path, we tell the computer to create the `raw_reads` directory in our practical directory and not the directory we were currently in.
+Even though we were 'in' the directory where your specific sequence data was stored (`/hpc/groups/icl-msc-tbe/2026-dec/CG_2026-12-9_MSc-IC-Dec26/no_sample_id/20261209_1120_X4_FBH53182_857d8096/fastq_pass/barcodeXX`), by specifying the `~/ONT_practical` path, we tell the computer to create the `raw_reads` directory in our practical directory and not the directory we were currently in.
 
 Now let's copy the `raw_reads.fastq.gz` file to this new `raw_reads` directory, by typing:
 
