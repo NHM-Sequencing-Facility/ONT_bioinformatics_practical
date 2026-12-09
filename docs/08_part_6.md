@@ -74,10 +74,10 @@ mkdir rcf
 Now move into the rcf directory with `cd rcf`, and run the Recentrifuge tool:
 
 ```bash
-rcf -n /hpc/groups/icl-msc-tbe/databases/taxdump-20261201/ -k ../kraken2_output.txt -o rcf_result.html --extra MULTICSV --summary ONLY
+rcf -n /hpc/groups/icl-msc-tbe/databases/taxdump-20250101/ -k ../kraken2_output.txt -o rcf_result.html --extra MULTICSV --summary ONLY
 ```
 
-- `-n` tells the tool where the taxdump is stored. The taxdump is a collection of files representing a snapshot of NCBI's entire taxonomy database. I have pre-downloaded this for you, in this case the taxdump is from December 2026. Recentrifuge needs two files in the taxdump, `nodes.dmp` and `names.dmp`, which collectively form a sort of taxonomic tree we will match against (see below top of names.dmp)
+- `-n` tells the tool where the taxdump is stored. The taxdump is a collection of files representing a snapshot of NCBI's entire taxonomy database. I have pre-downloaded this for you, in this case the taxdump is from January 2025. Recentrifuge needs two files in the taxdump, `nodes.dmp` and `names.dmp`, which collectively form a sort of taxonomic tree we will match against (see below top of names.dmp)
 
 ![Recentrifuge](../images/recentrifuge.png)
 
